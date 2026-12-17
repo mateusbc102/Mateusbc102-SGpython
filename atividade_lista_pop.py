@@ -1,10 +1,3 @@
-"""10)	Se encontrar o Kraken, você perde todos seus tesouros e uma quantidade aleatória de piratas (Ex: 3 a 5)
-11)	Se encontrar náufragos, você ganha uma quantidade aleatória de piratas (Ex:1 a 5) e o tesouro “lindas mulheres”
-12)	Se encontrar um barco cargueiro, você ganha os tesouros: suprimento, ouro de comércio e lindas mulheres,
-além de os tripulantes que não morreram virarem seus piratas (Ex: 1 a 5)
-13)	Se você encontrar as sereias e tiver lindas mulheres à bordo, elas te salvarão do seu canto hipnotizador.
-Senão, metade dos homens se jogam ao mar e viram jantar de sereia."""
-
 import random
 quantidade_piratas = random.randint(0,5)
 tesouros = []
@@ -34,4 +27,9 @@ while quantidade_piratas >= 0 and len(tesouros) < 10:
         quantidade_piratas += sorteio_piratas
         print(f"Parabéns tirou a sorte grande e saqueou o barco cargueiro! Teve {sorteio_piratas} adicionados a tripulação e ganhou os tesouros: suprimento, ouro de comércio e lindas mulheres.")
     elif encontros[sorteio_encontro] == "sereias":
-        print("eu sou o melhor")
+        for tesouro in tesouros:
+            if tesouros == "lindas mulheres":
+                print("Você encontrou Sereias. Sua tripulação foi salva, pois você possui Lindas Mulheres a bordo.")
+            else:
+                quantidade_piratas/=2
+                print(f"Você encontrou Sereias, que massacre! Metade da tripulação ({quantidade_piratas}) virou comida de Sereia!")
